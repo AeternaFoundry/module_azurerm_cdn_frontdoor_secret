@@ -7,6 +7,11 @@ Required:
     - secret (block):
         - customer_certificate (required, block):
             - key_vault_certificate_id (required)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -17,6 +22,11 @@ EOT
         key_vault_certificate_id = string
       }))
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

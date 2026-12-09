@@ -12,5 +12,14 @@ resource "azurerm_cdn_frontdoor_secret" "cdn_frontdoor_secrets" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
