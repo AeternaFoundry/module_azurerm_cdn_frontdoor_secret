@@ -39,11 +39,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cdn_frontdoor_secrets : (
+        can(regex("^[a-zA-Z0-9][a-zA-Z0-9-]{0,258}[a-zA-Z0-9]$", v.name))
+      )
+    ])
+    error_message = "must be between 2 and 260 characters in length, must begin with a letter or number, end with a letter or number and contain only letters, numbers and hyphens"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_frontdoor_secrets : (
         can(regex("^(/[^/]+/[^/]+)+$", v.cdn_frontdoor_profile_id))
       )
     ])
     error_message = "must be a valid Azure resource ID"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
